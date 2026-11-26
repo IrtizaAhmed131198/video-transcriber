@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Video Transcriber</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/workspace.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        Video Transcriber
+      </a>
+      <div class="topbar-actions">
+        <span class="server-status" id="server-status" role="status">Connecting</span>
+        <button class="theme-button" id="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true"></span><span>Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="page-heading">
+      <h1>Transcribe video and audio</h1>
+      <p>Add media files to get timestamped text using a local AI model.</p>
+    </div>
+
+    <form id="upload-form" class="workspace-grid" method="post" action="/api/jobs" enctype="multipart/form-data">
+      <section class="panel media-panel" aria-labelledby="media-heading">
+        <div class="panel-heading">
+          <h2 id="media-heading">Media files</h2>
+          <span class="file-count" id="file-count" aria-live="polite">0 selected</span>
+        </div>
+        <div class="drop-zone" id="drop-zone">
+          <span class="upload-icon" aria-hidden="true"></span>
+          <p class="drop-title">Drag and drop files here</p>
+          <p class="formats" id="formats"></p>
+          <input type="file" name="files" id="file-input" multiple hidden>
+          <button class="button button-outlined" id="browse" type="button" disabled>Browse files</button>
+        </div>
+        <p class="limits" id="limits"></p>
+        <ul class="file-list" id="file-list" aria-label="Selected files" hidden></ul>
+      </section>
+
+      <section class="panel settings-panel" aria-labelledby="settings-heading">
+        <div class="panel-heading"><h2 id="settings-heading">Transcription settings</h2></div>
+        <fieldset id="settings" disabled>
+          <label for="model">AI model</label>
+          <select name="model" id="model"></select>
+          <p class="field-note" id="model-note"></p>
+
+          <label for="language">Source language</label>
+          <select name="language" id="language"><option value="auto">Detect automatically</option></select>
+
+          <label for="task">Output</label>
+          <select name="task" id="task">
+            <option value="transcribe">Transcript in source language</option>
+            <option value="translate">Translate speech to English</option>
+          </select>
+        </fieldset>
+        <div class="submit-area">
+          <button class="button button-primary" id="transcribe" type="submit" disabled>Transcribe files</button>
+          <p class="field-note">Follow progress and cancel individual files below.</p>
+        </div>
+      </section>
+
+      <section class="feedback" id="feedback" aria-label="Upload feedback" hidden>
+        <p id="feedback-message" role="status"></p>
+        <progress id="upload-progress" max="100" aria-label="Upload and transcription progress" hidden></progress>
+      </section>
+    </form>
+
+    <section class="transcripts" id="transcripts" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Transcription results</h2>
+      <div id="transcript-list"></div>
+    </section>
+
+    <section class="history" aria-labelledby="history-heading">
+      <div class="panel-heading history-heading">
+        <h2 id="history-heading">Transcription history</h2>
+        <button class="button button-outlined" id="history-refresh" type="button">Refresh history</button>
+      </div>
+      <p class="field-note" id="history-status" role="status"></p>
+      <div id="history-list"></div>
+      <div class="history-pagination" id="history-pagination" hidden>
+        <button class="button button-outlined" id="history-prev" type="button">Previous page</button>
+        <button class="button button-outlined" id="history-next" type="button">Next page</button>
+      </div>
+      <div id="history-transcript"></div>
+    </section>
+
+    <footer class="workspace-footer">
+      <span class="privacy-icon" aria-hidden="true"></span>
+      Files are sent only to the local server on this computer.
+    </footer>
+  </main>
+</body>
+</html>
