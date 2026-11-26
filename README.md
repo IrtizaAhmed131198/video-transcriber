@@ -25,6 +25,23 @@ You can rerun `setup.bat`. Matching dependencies and verified model files are re
 2. In Command Prompt, run `setup.bat --offline` from the extracted directory. Setup uses the local `wheelhouse/` and verifies `models/base/` with package indexes disabled.
 3. Run `start.bat` and open the address printed in the terminal.
 
+## Doosre Windows PC par install karna
+
+**USB se offline install**
+
+1. Pehle PC se `dist/VideoTranscriber-Windows-x64-offline.zip` USB drive par copy karein. Doosre PC par ZIP ko kisi writable folder mein extract karein, jaise `C:\VideoTranscriber` ya `D:\VideoTranscriber`.
+2. Agar doosre PC par 64-bit Python 3.12 pehle se installed hai, to wahi use karein. Warna ZIP ke `installers` folder mein `python-3.12.10-amd64.exe` ki **Properties → Digital Signatures** mein Python Software Foundation ka signature verify karke installer chalayein. Python Launcher ya **Add python.exe to PATH** option enable karein.
+3. Extracted folder mein Command Prompt kholein aur `setup.bat --offline` chalayein. Ismein internet ki zaroorat nahi hai. Agar native library load na ho, upar diya gaya Visual C++ x64 runtime check karein.
+4. `start.bat` double-click karein aur browser mein [http://127.0.0.1:8000](http://127.0.0.1:8000) kholein. App use karte waqt launcher window khuli rakhein.
+
+**Internet ke saath install**
+
+Doosre PC par project source aur 64-bit Python 3.12 install karein. Project folder mein `setup.bat` chalayein. Pehli dafa dependencies aur Base model download honge. Setup complete hone par `start.bat` chalayein. Iske baad transcription offline chalegi.
+
+**Purani history bhi chahiye?** Pehle PC par app band karein, phir uska `data` folder doosre PC ke project folder mein copy karein. `.venv` ya `.python312` folder copy karne ki zaroorat nahi. Setup doosre PC par naya `.venv` banata hai.
+
+## Rebuild the offline bundle
+
 To regenerate the offline bundle on a connected Windows x64 machine, complete online setup and obtain the [official Python 3.12.10 x64 installer](https://www.python.org/downloads/release/python-31210/). Then run this command from the project folder with the actual installer location:
 
 ```powershell
